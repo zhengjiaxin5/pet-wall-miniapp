@@ -1,0 +1,35 @@
+<view class="container cute-bg">
+  <view class="card cute-card">
+    <view class="section-title">提醒中心</view>
+    <view class="muted">自动推送开发中，先保留本地提醒参数和授权入口。</view>
+
+    <view class="pill-row">
+      <view class="pill">疫苗</view>
+      <view class="pill">驱虫</view>
+      <view class="pill">体重</view>
+    </view>
+
+    <button class="btn-cute btn-disabled" bindtap="requestSub">订阅消息（开发中）</button>
+  </view>
+
+  <view class="card cute-card">
+    <view class="section-title">提醒参数设置</view>
+
+    <view class="field-box">
+      <text class="field-label">疫苗提醒间隔（天）</text>
+      <input class="field-input" type="number" value="{{form.vaccineIntervalDays}}" data-field="vaccineIntervalDays" bindinput="onInput" />
+    </view>
+
+    <view class="field-box">
+      <text class="field-label">驱虫提醒间隔（天）</text>
+      <input class="field-input" type="number" value="{{form.dewormingIntervalDays}}" data-field="dewormingIntervalDays" bindinput="onInput" />
+    </view>
+
+    <view class="field-box">
+      <text class="field-label">体重记录间隔（天）</text>
+      <input class="field-input" type="number" value="{{form.weightIntervalDays}}" data-field="weightIntervalDays" bindinput="onInput" />
+    </view>
+
+    <button class="btn-save" bindtap="save">保存提醒配置</button>
+  </view>
+</view>

@@ -1,0 +1,23 @@
+<view class="container">
+  <view class="card">
+    <view class="title">萌宠信息墙</view>
+    <view class="subtitle">宠物档案、健康记录、提醒都在这里</view>
+    <button class="btn-primary" style="margin-top: 16rpx" bindtap="goAddPet">+ 添加宠物</button>
+  </view>
+
+  <view class="card">
+    <view class="section-title">我的宠物</view>
+    <block wx:if="{{pets.length === 0}}">
+      <view class="muted">还没有宠物档案，先新增第一只吧。</view>
+    </block>
+    <block wx:for="{{pets}}" wx:key="id">
+      <view class="pet-item" bindtap="goDetail" data-id="{{item.id}}">
+        <view>
+          <view class="pet-name">{{item.name}} · {{item.species}}</view>
+          <view class="muted">生日：{{item.birthday || '未填'}} ｜ 年龄：{{item.ageText}}</view>
+        </view>
+        <view class="more">查看 ></view>
+      </view>
+    </block>
+  </view>
+</view>

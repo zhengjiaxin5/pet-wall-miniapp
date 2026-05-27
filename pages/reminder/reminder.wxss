@@ -1,0 +1,63 @@
+.cute-bg {
+  background: linear-gradient(160deg, #fff6fb 0%, #f0f6ff 60%, #eefbf7 100%);
+  min-height: 100vh;
+}
+
+.cute-card {
+  border-radius: 24rpx;
+  border: 1rpx solid #e6dcff;
+  box-shadow: 0 10rpx 20rpx rgba(125, 117, 255, 0.08);
+}
+
+.pill-row {
+  display: flex;
+  gap: 12rpx;
+  margin: 14rpx 0 18rpx;
+}
+
+.pill {
+  padding: 8rpx 16rpx;
+  border-radius: 999rpx;
+  background: #f2ebff;
+  color: #5b3bc4;
+  font-size: 22rpx;
+}
+
+.btn-cute,
+.btn-save {
+  border: 0;
+  border-radius: 14rpx;
+  color: #fff;
+  font-size: 28rpx;
+}
+
+.btn-cute {
+  background: linear-gradient(120deg, #6d5efc, #4b8dff);
+}
+
+.btn-disabled {
+  opacity: 0.6;
+}
+
+.btn-save {
+  margin-top: 18rpx;
+  background: linear-gradient(120deg, #ff7aa2, #ff9f7a);
+}
+
+.field-box {
+  margin-top: 14rpx;
+}
+
+.field-label {
+  display: block;
+  font-size: 25rpx;
+  color: #3c3f52;
+  margin-bottom: 8rpx;
+}
+
+.field-input {
+  background: #ffffff;
+  border: 1rpx solid #d9e5ff;
+  border-radius: 14rpx;
+  padding: 16rpx;
+}

@@ -1,0 +1,31 @@
+<view class="container">
+  <view class="card">
+    <view class="section-title">基础信息</view>
+
+    <text class="form-label">宠物名字</text>
+    <input class="input" placeholder="例如：豆豆" value="{{form.name}}" data-field="name" bindinput="onInput" />
+
+    <text class="form-label">品类</text>
+    <picker class="picker" mode="selector" range="{{speciesOptions}}" bindchange="onSpeciesChange">
+      <view>{{form.species || '请选择品类'}}</view>
+    </picker>
+
+    <text class="form-label">性别</text>
+    <picker class="picker" mode="selector" range="{{genderOptions}}" bindchange="onGenderChange">
+      <view>{{form.gender || '请选择性别'}}</view>
+    </picker>
+
+    <text class="form-label">生日</text>
+    <picker mode="date" value="{{form.birthday}}" bindchange="onBirthdayChange">
+      <view class="picker">{{form.birthday || '请选择生日'}}</view>
+    </picker>
+
+    <text class="form-label">初始体重（kg）</text>
+    <input class="input" type="digit" placeholder="例如：3.2" value="{{form.initialWeight}}" data-field="initialWeight" bindinput="onInput" />
+
+    <text class="form-label">备注</text>
+    <textarea class="textarea" placeholder="如过敏史、饮食偏好" value="{{form.note}}" data-field="note" bindinput="onInput" />
+
+    <button class="btn-primary" style="margin-top: 20rpx" bindtap="submit">保存宠物档案</button>
+  </view>
+</view>

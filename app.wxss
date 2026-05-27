@@ -1,0 +1,64 @@
+page {
+  background: #f6f8fc;
+  color: #111827;
+  font-size: 28rpx;
+}
+
+.container {
+  padding: 24rpx;
+}
+
+.card {
+  background: #ffffff;
+  border: 1rpx solid #dbe3f1;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-bottom: 18rpx;
+}
+
+.title {
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin-top: 8rpx;
+  color: #5b6270;
+  font-size: 24rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 14rpx;
+}
+
+.btn-primary {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.btn-light {
+  background: #eaf1ff;
+  color: #1d4ed8;
+}
+
+.form-label {
+  font-size: 26rpx;
+  color: #374151;
+  margin: 12rpx 0 8rpx;
+  display: block;
+}
+
+.input,
+.picker,
+.textarea {
+  background: #ffffff;
+  border: 1rpx solid #dbe3f1;
+  border-radius: 14rpx;
+  padding: 16rpx;
+}
+
+.muted {
+  color: #6b7280;
+}

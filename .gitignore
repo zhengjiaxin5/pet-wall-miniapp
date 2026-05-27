@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# Node / dependencies
+node_modules/
+
+# WeChat DevTools local/private configs
+project.private.config.json
+
+# logs
+*.log
+
+# temp
+.tmp/

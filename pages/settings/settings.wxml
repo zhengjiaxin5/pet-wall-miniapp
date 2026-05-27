@@ -1,0 +1,26 @@
+<view class="container">
+  <view class="card profile-card">
+    <view class="section-title">我的宠物管理</view>
+    <view class="muted">在这里可修改宠物信息，或进入记录页编辑历史记录。</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">宠物列表</view>
+    <block wx:if="{{pets.length === 0}}">
+      <view class="muted">暂无宠物，请先去首页添加。</view>
+    </block>
+
+    <block wx:for="{{pets}}" wx:key="id">
+      <view class="pet-row">
+        <view>
+          <view class="pet-name">{{item.name}} · {{item.species}}</view>
+          <view class="muted">生日：{{item.birthday || '未填写'}}</view>
+        </view>
+        <view class="actions">
+          <button size="mini" class="btn-edit" data-id="{{item.id}}" bindtap="editPetInfo">改信息</button>
+          <button size="mini" class="btn-edit" data-id="{{item.id}}" bindtap="editPetRecords">改记录</button>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>

@@ -1,0 +1,30 @@
+.profile-card {
+  background: linear-gradient(140deg, #fff7fb, #eef4ff);
+}
+
+.pet-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx dashed #dbe3f1;
+}
+
+.pet-row:last-child {
+  border-bottom: 0;
+}
+
+.pet-name {
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  gap: 10rpx;
+}
+
+.btn-edit {
+  border: 1rpx solid #bfd5ff;
+  background: #eef4ff;
+  color: #1d4ed8;
+}

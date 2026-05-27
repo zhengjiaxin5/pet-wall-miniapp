@@ -1,0 +1,71 @@
+<view class="container" wx:if="{{pet}}">
+  <view class="card">
+    <view class="title">{{pet.name}}</view>
+    <view class="subtitle">{{pet.species}} · {{pet.gender}} · {{ageText}}</view>
+    <view class="subtitle">生日：{{pet.birthday || '未填写'}}</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">新增记录</view>
+
+    <picker mode="selector" range="{{recordTypeOptions}}" bindchange="onRecordTypeChange">
+      <view class="picker">记录类型：{{recordTypeLabel}}</view>
+    </picker>
+
+    <picker mode="date" value="{{recordForm.date}}" bindchange="onDateChange">
+      <view class="picker" style="margin-top: 10rpx">日期：{{recordForm.date}}</view>
+    </picker>
+
+    <input wx:if="{{recordType === 'weight'}}" class="input" style="margin-top: 10rpx" type="digit" placeholder="体重kg" value="{{recordForm.value}}" bindinput="onValueInput" />
+    <input wx:else class="input" style="margin-top: 10rpx" placeholder="例如：妙三多/拜耳" value="{{recordForm.value}}" bindinput="onValueInput" />
+
+    <button class="btn-primary" style="margin-top: 14rpx" bindtap="addRecord">添加记录</button>
+  </view>
+
+  <view class="card">
+    <view class="section-title">体重趋势</view>
+    <canvas canvas-id="weightChart" id="weightChart" style="width: 100%; height: 300rpx"></canvas>
+  </view>
+
+  <view class="card">
+    <view class="section-title">疫苗记录（可改/可删）</view>
+    <block wx:for="{{pet.vaccines}}" wx:key="index">
+      <view class="row">
+        <view>{{item.date}} · {{item.value}}</view>
+        <view class="row-actions">
+          <text class="action" data-type="vaccine" data-index="{{index}}" bindtap="editRecord">编辑</text>
+          <text class="action danger" data-type="vaccine" data-index="{{index}}" bindtap="deleteRecord">删除</text>
+        </view>
+      </view>
+    </block>
+    <view wx:if="{{!pet.vaccines.length}}" class="muted">暂无</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">驱虫记录（可改/可删）</view>
+    <block wx:for="{{pet.dewormings}}" wx:key="index">
+      <view class="row">
+        <view>{{item.date}} · {{item.value}}</view>
+        <view class="row-actions">
+          <text class="action" data-type="deworming" data-index="{{index}}" bindtap="editRecord">编辑</text>
+          <text class="action danger" data-type="deworming" data-index="{{index}}" bindtap="deleteRecord">删除</text>
+        </view>
+      </view>
+    </block>
+    <view wx:if="{{!pet.dewormings.length}}" class="muted">暂无</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">体重记录（可改/可删）</view>
+    <block wx:for="{{pet.weights}}" wx:key="index">
+      <view class="row">
+        <view>{{item.date}} · {{item.weight}}kg</view>
+        <view class="row-actions">
+          <text class="action" data-type="weight" data-index="{{index}}" bindtap="editRecord">编辑</text>
+          <text class="action danger" data-type="weight" data-index="{{index}}" bindtap="deleteRecord">删除</text>
+        </view>
+      </view>
+    </block>
+    <view wx:if="{{!pet.weights.length}}" class="muted">暂无</view>
+  </view>
+</view>
